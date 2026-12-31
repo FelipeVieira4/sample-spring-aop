@@ -5,10 +5,10 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import com.course.demoAspect.service.AccountService;
-import com.course.demoAspect.service.MembershipService;
-import com.course.demoAspect.service.TrafficFortuneService;
-import com.course.demoAspect.service.UserService;
+import com.course.demoAspect.dao.AccountService;
+import com.course.demoAspect.dao.MembershipService;
+import com.course.demoAspect.dao.TrafficFortuneService;
+import com.course.demoAspect.dao.UserService;
 
 @SpringBootApplication
 public class DemoAspectApplication implements CommandLineRunner {
@@ -44,7 +44,7 @@ public class DemoAspectApplication implements CommandLineRunner {
         //userService.getAnyInfoAboutUser();
         //userService.setAnyInfoAboutUser("ABCD");
 
-        System.out.println(trafficFortuneService.getFortune());
-        System.out.println(trafficFortuneService.getFortune2());
+        //System.out.println(trafficFortuneService.getFortune());
+        //System.out.println(trafficFortuneService.getFortune2());
     }
 }
