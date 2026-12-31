@@ -1,6 +1,7 @@
 package com.course.demoAspect.aspect;
 
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.reflect.MethodSignature;
@@ -26,12 +27,15 @@ public class MyDemoLoggingAspect {
         }
     }
 
-    //@Before("execution(* * add*(*))")
-    //public void beforeAddAllOneParameter() {
-    //    System.out.println("\n=====>>> Executing @Before advice on beforeAddAllOneParameter");
-    //}
+    @AfterThrowing(
+        pointcut = "execution(* com.course.demoAspect.service.*.*(..))",
+        throwing = "ex"
+    )
+    public void afterThrowingDevice(JoinPoint joinPointOfMethod, Throwable ex) {
+        MethodSignature methodSignature =(MethodSignature) joinPointOfMethod.getSignature();
+        System.out.println("\n=====>>> Executing @AfterThrowing advice on "+methodSignature.getName()+" : Mensage ="+ex.getMessage());
+    }
 
-    //@Before("execution(public * add*(..))")
     @Before("execution(* com.course.demoAspect.service.AccountService.add*(..))")
     public void beforeAddAllAnyParameter() {
         System.out.println("\n=====>>> Executing @Before advice on beforeAddAllAnyParameter");
