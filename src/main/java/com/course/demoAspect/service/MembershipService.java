@@ -9,7 +9,9 @@ public class MembershipService {
         System.out.println(getClass() + ": <MEMBERSHIP> DOING MY DB WORK: ADDING AN ACCOUNT");
     }
 
-    public void addOtherThings() {
+    public int addOtherThings() {
         System.out.println(getClass() + ": <MEMBERSHIP> add other things");
+
+        return 1;
     }
 }

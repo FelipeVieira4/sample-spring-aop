@@ -12,8 +12,19 @@ public class MyDemoLoggingAspect {
         System.out.println("\n=====>>> Executing @Before advice on addAccount()");
     }
 
-    @Before("execution(public void com.course.demoAspect.service.MembershipService.add*())")
+    @Before("execution(public int com.course.demoAspect.service.MembershipService.add*())")
     public void beforeAddAll() {
         System.out.println("\n=====>>> Executing @Before advice on add*()");
+    }
+
+    //@Before("execution(* * add*(*))")
+    //public void beforeAddAllOneParameter() {
+    //    System.out.println("\n=====>>> Executing @Before advice on beforeAddAllOneParameter");
+    //}
+
+    //@Before("execution(public * add*(..))")
+    @Before("execution(* com.course.demoAspect.service.AccountService.add*(..))")
+    public void beforeAddAllAnyParameter() {
+        System.out.println("\n=====>>> Executing @Before advice on beforeAddAllAnyParameter");
     }
 }
