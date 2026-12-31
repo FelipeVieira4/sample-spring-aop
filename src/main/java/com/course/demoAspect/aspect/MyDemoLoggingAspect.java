@@ -63,7 +63,8 @@ public class MyDemoLoggingAspect {
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
 
-            result = "Major accident! But no worries, your private AOP helicopter is on the way!";
+            //result = "Major accident! But no worries, your private AOP helicopter is on the way!";
+            throw ex;
         }
         
         long end = System.currentTimeMillis();
