@@ -16,4 +16,8 @@ public class TrafficFortuneService {
         }
         return "Expect heavy traffic this morning";
     }
+
+    public String getFortune2() {
+        throw new RuntimeException("Error de Runtime Exception");
+    }
 }

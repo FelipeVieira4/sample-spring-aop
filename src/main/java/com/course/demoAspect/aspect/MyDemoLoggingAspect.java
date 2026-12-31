@@ -50,14 +50,22 @@ public class MyDemoLoggingAspect {
         System.out.println("\n=====>>> Executing @Before advice on beforeAddAllAnyParameter");
     }
 
-    @Around("execution(* com.course.demoAspect.service.*.getFortune(..))")
+    @Around("execution(* com.course.demoAspect.service.*.getFortune*(..))")
     public Object aroundGetFortune(ProceedingJoinPoint proceedingJoinPoint) throws Throwable{
         String metodo = proceedingJoinPoint.getSignature().toShortString();
         System.out.println("\n=====>>> Executing @Around on " + metodo);
 
         long begin = System.currentTimeMillis();
 
-        Object result = proceedingJoinPoint.proceed();
+        Object result=null;
+        try {   // Tratar erros de Exception
+            result = proceedingJoinPoint.proceed();
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+
+            result = "Major accident! But no worries, your private AOP helicopter is on the way!";
+        }
+        
         long end = System.currentTimeMillis();
 
         long duration = end - begin;

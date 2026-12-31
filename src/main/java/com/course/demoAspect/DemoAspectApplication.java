@@ -45,5 +45,6 @@ public class DemoAspectApplication implements CommandLineRunner {
         //userService.setAnyInfoAboutUser("ABCD");
 
         System.out.println(trafficFortuneService.getFortune());
+        System.out.println(trafficFortuneService.getFortune2());
     }
 }
