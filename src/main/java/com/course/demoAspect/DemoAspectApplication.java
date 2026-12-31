@@ -6,13 +6,18 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import com.course.demoAspect.service.AccountService;
+import com.course.demoAspect.service.MembershipService;
 
 @SpringBootApplication
 public class DemoAspectApplication implements CommandLineRunner {
     private final AccountService accountService;
+    private final MembershipService membershipService;
 
-    public DemoAspectApplication(AccountService accountService) {
+    public DemoAspectApplication(AccountService accountService,
+                                MembershipService membershipService
+    ) {
         this.accountService = accountService;
+        this.membershipService = membershipService;
     }
 
     public static void main(String[] args) {
@@ -22,5 +27,6 @@ public class DemoAspectApplication implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         this.accountService.addAccount();
+        membershipService.addAccount();
     }
 }
