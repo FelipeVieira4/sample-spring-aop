@@ -30,14 +30,14 @@ public class DemoAspectApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        accountService.addAccount();
-        accountService.addAccount2(25);
-        membershipService.addAccount();
-        membershipService.addOtherThings();
+        //accountService.addAccount();
+        //accountService.addAccount2(25);
+        //membershipService.addAccount();
+        membershipService.addOtherThings(25,"Roberto");
 
         
-        userService.createUser();
-        userService.getAnyInfoAboutUser();
-        userService.setAnyInfoAboutUser("ABCD");
+        //userService.createUser();
+        //userService.getAnyInfoAboutUser();
+        //userService.setAnyInfoAboutUser("ABCD");
     }
 }

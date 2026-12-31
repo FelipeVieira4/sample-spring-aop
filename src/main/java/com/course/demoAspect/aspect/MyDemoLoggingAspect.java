@@ -1,10 +1,9 @@
 package com.course.demoAspect.aspect;
 
-import org.aspectj.lang.annotation.AfterReturning;
+import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
-import org.aspectj.lang.annotation.Pointcut;
-import org.springframework.core.annotation.Order;
+import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.stereotype.Component;
 
 @Aspect
@@ -15,9 +14,16 @@ public class MyDemoLoggingAspect {
         System.out.println("\n=====>>> Executing @Before advice on addAccount()");
     }
 
-    @Before("execution(public int com.course.demoAspect.service.MembershipService.add*())")
-    public void beforeAddAll() {
-        System.out.println("\n=====>>> Executing @Before advice on add*()");
+    @Before("execution(* com.course.demoAspect.service.MembershipService.add*(..))")
+    public void beforeAddAllMembershipService(JoinPoint joinPointOfMethod) {
+        System.out.println("\n=====>>> Executing @Before advice on add*() on Membership");
+    
+        MethodSignature methodSignature =(MethodSignature) joinPointOfMethod.getSignature();
+    
+        System.out.println("\n=====>>> Parameters of the method used");
+        for (String parameter : methodSignature.getParameterNames()){
+            System.out.println("\n >> ["+parameter+"]");
+        }
     }
 
     //@Before("execution(* * add*(*))")
