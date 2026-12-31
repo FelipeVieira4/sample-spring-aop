@@ -7,10 +7,13 @@ import org.springframework.stereotype.Component;
 @Aspect
 @Component
 public class MyDemoLoggingAspect {
-    @Before("execution(public void addAccount())")
+    @Before("execution(public void com.course.demoAspect.service.AccountService.addAccount())")
     public void beforeAddAccountAdvice() {
-
         System.out.println("\n=====>>> Executing @Before advice on addAccount()");
+    }
 
+    @Before("execution(public void com.course.demoAspect.service.MembershipService.add*())")
+    public void beforeAddAll() {
+        System.out.println("\n=====>>> Executing @Before advice on add*()");
     }
 }

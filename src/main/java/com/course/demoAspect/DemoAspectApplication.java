@@ -26,7 +26,8 @@ public class DemoAspectApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        this.accountService.addAccount();
+        accountService.addAccount();
         membershipService.addAccount();
+        membershipService.addOtherThings();
     }
 }
