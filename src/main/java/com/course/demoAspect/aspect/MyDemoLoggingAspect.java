@@ -1,6 +1,7 @@
 package com.course.demoAspect.aspect;
 
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.After;
 import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
@@ -31,9 +32,15 @@ public class MyDemoLoggingAspect {
         pointcut = "execution(* com.course.demoAspect.service.*.*(..))",
         throwing = "ex"
     )
-    public void afterThrowingDevice(JoinPoint joinPointOfMethod, Throwable ex) {
+    public void afterThrowingAdvice(JoinPoint joinPointOfMethod, Throwable ex) {
         MethodSignature methodSignature =(MethodSignature) joinPointOfMethod.getSignature();
         System.out.println("\n=====>>> Executing @AfterThrowing advice on "+methodSignature.getName()+" : Mensage ="+ex.getMessage());
+    }
+
+    @After("execution(* com.course.demoAspect.service.*.*(..))")
+    public void afterFinallyAdvice(JoinPoint joinPointOfMethod) {
+        MethodSignature methodSignature =(MethodSignature) joinPointOfMethod.getSignature();
+        System.out.println("\n=====>>> Executing @After(Finally) advice on "+methodSignature.getName());
     }
 
     @Before("execution(* com.course.demoAspect.service.AccountService.add*(..))")
